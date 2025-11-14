@@ -1,0 +1,198 @@
+/* --- General Body --- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #eea65e, #df4444);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* --- Game Container --- */
+.game-container {
+  text-align: center;
+  background: darkcyan;
+  padding: 25px 35px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  color: white;
+  max-width: 90%;
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #fff;
+  font-size: 26px;
+}
+
+/* --- Board --- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 80px);
+  grid-template-rows: repeat(4, 80px);
+  gap: 5px;
+  margin: 20px auto;
+  justify-content: center;
+}
+
+/* --- Cells --- */
+.cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f1f1f1;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+  color: #333;
+}
+
+.cell:hover {
+  background: #d6eaff;
+}
+
+.empty {
+  background: #ffffff;
+  cursor: default;
+  border: 2px dashed #ccc;
+}
+
+/* --- Buttons --- */
+.controls {
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px 18px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background: #83076e;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #44093a;
+}
+
+/* --- Moves & Message --- */
+#movesCounter {
+  margin-top: 10px;
+  font-weight: bold;
+  color: white;
+  font-size: 18px;
+}
+
+#message {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #00ff00;
+}
+
+/* --- Win Animation --- */
+@keyframes winGlow {
+  0%   { transform: scale(1);   box-shadow: 0 0 10px rgba(0, 255, 0, 0.3); }
+  50%  { transform: scale(1.05); box-shadow: 0 0 25px rgba(0, 255, 0, 0.7); }
+  100% { transform: scale(1);   box-shadow: 0 0 10px rgba(0, 255, 0, 0.3); }
+}
+
+#puzzleBoard.win {
+  animation: winGlow 1s ease-in-out 2;
+}
+
+/* --- RESPONSIVENESS --- */
+
+/* ✅ 360px (Small Mobile) */
+@media (max-width: 360px) {
+  h1 {
+    font-size: 18px;
+  }
+  .board {
+    grid-template-columns: repeat(4, 55px);
+    grid-template-rows: repeat(4, 55px);
+    gap: 4px;
+  }
+  .cell {
+    font-size: 16px;
+  }
+  button {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  #movesCounter, #message {
+    font-size: 14px;
+  }
+}
+
+/* ✅ 480px (Large Mobile) */
+@media (min-width: 361px) and (max-width: 480px) {
+  h1 {
+    font-size: 20px;
+  }
+  .board {
+    grid-template-columns: repeat(4, 65px);
+    grid-template-rows: repeat(4, 65px);
+  }
+  .cell {
+    font-size: 18px;
+  }
+  button {
+    font-size: 14px;
+  }
+}
+
+/* ✅ 720px (Tablet Portrait) */
+@media (min-width: 481px) and (max-width: 720px) {
+  h1 {
+    font-size: 24px;
+  }
+  .board {
+    grid-template-columns: repeat(4, 70px);
+    grid-template-rows: repeat(4, 70px);
+  }
+  .cell {
+    font-size: 20px;
+  }
+}
+
+/* ✅ 900px (Tablet Landscape) */
+@media (min-width: 721px) and (max-width: 900px) {
+  .board {
+    grid-template-columns: repeat(4, 75px);
+    grid-template-rows: repeat(4, 75px);
+  }
+  .cell {
+    font-size: 22px;
+  }
+}
+
+/* ✅ 1024px (Desktop) */
+@media (min-width: 901px) and (max-width: 1024px) {
+  .board {
+    grid-template-columns: repeat(4, 85px);
+    grid-template-rows: repeat(4, 85px);
+  }
+  .cell {
+    font-size: 24px;
+  }
+}
+
+/* ✅ Above 1024px (Large Screens) */
+@media (min-width: 1025px) {
+  .board {
+    grid-template-columns: repeat(4, 100px);
+    grid-template-rows: repeat(4, 100px);
+  }
+  .cell {
+    font-size: 28px;
+  }
+}
